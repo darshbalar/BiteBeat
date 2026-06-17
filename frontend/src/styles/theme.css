@@ -49,10 +49,18 @@
 /* Base element theming (can be imported once globally) */
 body {
   font-family: var(--font-stack);
-  background: var(--color-bg);
+  background: linear-gradient(135deg, var(--color-bg) 0%, #1a2942 50%, #0f172a 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   line-height: 1.4;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
