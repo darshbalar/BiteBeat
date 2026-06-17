@@ -6,7 +6,12 @@ const { v4: uuid } = require("uuid")
 
 
 async function createFood(req, res) {
+    console.log('🚀 [API] POST /api/food - Creating food item...');
+    console.log('📝 [DATA] Name:', req.body.name, 'Description:', req.body.description);
+    console.log('📁 [FILE] File size:', req.file.size, 'bytes');
+    
     const fileUploadResult = await storageService.uploadFile(req.file.buffer, uuid())
+    console.log('☁️  [STORAGE] File uploaded:', fileUploadResult.url);
 
     const foodItem = await foodModel.create({
         name: req.body.name,
@@ -15,6 +20,8 @@ async function createFood(req, res) {
         foodPartner: req.foodPartner._id
     })
 
+    console.log('✅ [DB] Food item created:', { id: foodItem._id, name: foodItem.name, videoUrl: foodItem.video });
+    
     res.status(201).json({
         message: "food created successfully",
         food: foodItem
@@ -23,7 +30,9 @@ async function createFood(req, res) {
 }
 
 async function getFoodItems(req, res) {
-    const foodItems = await foodModel.find({})
+    console.log('📺 [API] GET /api/food - Fetching food items...');
+    const foodItems = await foodModel.find({}).populate('foodPartner')
+    console.log(`✅ [DB] Found ${foodItems.length} food items:`, foodItems.map(f => ({ id: f._id, name: f.name, video: f.video })));
     res.status(200).json({
         message: "Food items fetched successfully",
         foodItems
